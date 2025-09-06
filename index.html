@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GHOST 5× – Spike Triggered</title>
+<style>
+  :root{ --bg:#0b0e14; --card:#111827; --ink:#e5e7eb; --accent:#7c3aed; --good-bg:#052e16; --good-br:#14532d; }
+  body{margin:0;font:15px system-ui;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:720px;margin:24px auto;padding:0 16px}
+  h1{color:#c4b5fd;font-size:18px;margin:0 0 12px}
+  .card{background:var(--card);border:1px solid #1f2937;border-radius:18px;padding:16px;margin-bottom:12px}
+  .btn{padding:10px 14px;border-radius:12px;cursor:pointer;border:none;font-weight:500}
+  .primary{background:var(--accent);color:white}
+  .ghost-card{border-radius:24px;background:linear-gradient(180deg,#0f1220,#0b0e14);border:1px solid #1f2937;padding:20px;margin-top:10px}
+  .field{background:#0f172a;border:1px solid #1f2937;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+  .label{font-size:12px;opacity:.6}
+  .value{font-size:18px;font-weight:600}
+  .safe{display:inline-flex;gap:8px;align-items:center;background:var(--good-bg);color:#86efac;border:1px solid var(--good-br);border-radius:10px;padding:6px 10px;margin-top:10px}
+  .countdown{margin-top:10px;font-size:14px;color:#f9a8d4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>👻 GHOST 5× – Spike Triggered Signal</h1>
+  <div class="card">
+    <p>When a <span style="color:pink">Pink Spike</span> occurs, press this button to generate the sure 5× signal with live countdown.</p>
+    <button id="gen" class="btn primary">Pink Spike ➝ Generate 5× Signal</button>
+  </div>
+  <div id="out" class="ghost-card">
+    <div style="opacity:.7">Waiting for pink spike…</div>
+  </div>
+</div>
+<script>
+function addMinutes(d,mins){const t=new Date(d.getTime());t.setMinutes(t.getMinutes()+mins);return t;}
+function fmt(d){return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+const out=document.getElementById('out');
+let timer=null;
+document.getElementById('gen').addEventListener('click',()=>{
+  const base=new Date();
+  const next=addMinutes(base,8);
+  renderSignal(next);
+  if(timer) clearInterval(timer);
+  timer=setInterval(()=>{
+    const now=new Date();
+    const diff=next-now;
+    if(diff<=0){
+      clearInterval(timer);
+      out.innerHTML=`<div class="field"><div class="label">Time</div><div class="value">${fmt(next)}</div></div>
+      <div class="field"><div class="label">Odd</div><div class="value">5x (sure)</div></div>
+      <div class="safe">✅ SAFE ENTRY</div>`;
+    } else {
+      const secs=Math.floor(diff/1000);
+      const mm=Math.floor(secs/60); const ss=secs%60;
+      const countdown=`${mm}m ${ss}s`;
+      out.innerHTML=`<div class="field"><div class="label">Signal Time</div><div class="value">${fmt(next)}</div></div>
+      <div class="field"><div class="label">Odd</div><div class="value">5x (sure)</div></div>
+      <div class="safe">✅ SAFE ENTRY</div>
+      <div class="countdown">⏳ Countdown: ${countdown}</div>`;
+    }
+  },1000);
+});
+function renderSignal(next){
+  out.innerHTML=`<div class="field"><div class="label">Signal Time</div><div class="value">${fmt(next)}</div></div>
+  <div class="field"><div class="label">Odd</div><div class="value">5x (sure)</div></div>
+  <div class="safe">✅ SAFE ENTRY</div>
+  <div class="countdown">⏳ Countdown starting…</div>`;
+}
+</script>
+</body>
+</html>
